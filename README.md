@@ -6,6 +6,10 @@ Offline Linux x86-64 experimental pre-release. Debian 13, loopback only, local C
 
     059124e76b4b8cbe76e06c0a16e8250c7c8a37a62cb58cd55ccece09be51cb6a  muit-seed-cell-rc4f-10-linux-amd64.tar.gz
 
+## C09F 安装兼容性
+
+C09F 离线实验沿用上述 RC4F.10 签名安装包，已在 Debian 13 x86-64、1 核、1 GiB 内存、8 GiB 空盘、无网卡的来宾中核验安装。此规格为短测条件，不代表最低配置。已有 RC4F.10 无需为本次实验重装。默认 L0 不变，公开包不包含 Qwen、实验适配器或盲测数据。
+
 ## 安装与验证
 
 在可信设备下载发布附件 muit-seed-cell-rc4f-10-linux-amd64.tar.gz，按发布说明核对外层 SHA256。传入无网卡的独立 Debian 13 amd64 实验来宾。在本地管理员控制的空目录解压，核实安装脚本及可信指纹后执行下列命令。安装器不覆盖现有目标，不自启、不改网络。系统需提供 useradd、coreutils 和标准 shell。
