@@ -1,16 +1,16 @@
-# MUiT Seed Cell · RC4F / 09
+# MUiT Seed Cell · RC4F / 10
 
 Offline Linux x86-64 experimental pre-release. Debian 13, loopback only, local CLI. The standalone L0 core includes Observer and SQLCipher. No model, model runtime, private source, accounts, database, telemetry upload or automatic update is supplied. Use an empty isolated guest and synthetic data only. No production support.
 
-[下载 Linux x86-64 预发行版](https://github.com/MUiT-Labs/muit-seed-distribution/releases/tag/v0.1.0-rc4f.9) · 签名截止 2027-03-25 19:02:08 UTC
+[下载 Linux x86-64 预发行版](https://github.com/MUiT-Labs/muit-seed-distribution/releases/tag/v0.1.0-rc4f.10) · 签名截止 2027-03-25 20:12:51 UTC
 
-    403ca15db856a2f07ac136e7ae1bcd7cb54ea634ea00b7dbb5fac1f4353f365d  muit-seed-cell-rc4f-09-linux-amd64.tar.gz
+    059124e76b4b8cbe76e06c0a16e8250c7c8a37a62cb58cd55ccece09be51cb6a  muit-seed-cell-rc4f-10-linux-amd64.tar.gz
 
 ## 安装与验证
 
-在可信设备下载发布附件 muit-seed-cell-rc4f-09-linux-amd64.tar.gz，按发布说明核对外层 SHA256。传入无网卡的独立 Debian 13 amd64 实验来宾。在本地管理员控制的空目录解压，核实安装脚本及可信指纹后执行下列命令。安装器不覆盖现有目标，不自启、不改网络。系统需提供 useradd、coreutils 和标准 shell。
+在可信设备下载发布附件 muit-seed-cell-rc4f-10-linux-amd64.tar.gz，按发布说明核对外层 SHA256。传入无网卡的独立 Debian 13 amd64 实验来宾。在本地管理员控制的空目录解压，核实安装脚本及可信指纹后执行下列命令。安装器不覆盖现有目标，不自启、不改网络。系统需提供 useradd、coreutils 和标准 shell。
 
-    tar -xzf muit-seed-cell-rc4f-09-linux-amd64.tar.gz
+    tar -xzf muit-seed-cell-rc4f-10-linux-amd64.tar.gz
     cd install
     sha256sum -c SHA256SUMS
     sh install.sh
@@ -18,11 +18,19 @@ Offline Linux x86-64 experimental pre-release. Debian 13, loopback only, local C
     ./seed-cell-linux-amd64 help
     ./seed-cell-linux-amd64 check
 
-实验签名公钥 SHA256 为 dd835f5fe295081dca0ed122ded15f930c31f744fa321f00de9de56c15a715c9。请从独立可信渠道核实公钥及校验器。签名覆盖版本 09、核心摘要与截止时间。安装时验证签名和时效并执行临时目录回退自测。签名到期后需新发行包，禁止改系统时钟。安装脚本及文档由外包摘要校验。
+实验签名公钥 SHA256 为 624b36dee5f154757b9ccc249bfc59ae005a2307ab610ff01bb79c91975bf4b7。请从独立可信渠道核实公钥及校验器。签名覆盖版本 10、核心摘要与截止时间。安装时验证签名和时效并执行临时目录回退自测。签名到期后需新发行包，禁止改系统时钟。安装脚本及文档由外包摘要校验。
 
 ## 离线实验
 
-首次使用由本机管理员执行 ./seed-cell-linux-amd64 init，创建 seedcell 与 seednotes 两个专用系统账户。分别设置解锁口令、管理员口令、恢复口令及高熵成员凭据，独立离线保管。请勿使用真实账户或真实数据。
+首次使用由本机管理员执行 ./seed-cell-linux-amd64 init，创建 seedcell 与 seednotes 两个专用系统账户。仅输入一个主口令并盲输确认。允许 8–256 个 ASCII 可打印非空格字符（大小写、数字及标点均可，无强制组合）。建议使用更长的随机口令。勿将口令放入命令行。后续受保护命令使用同一个主口令。旧四凭据部署仍需原凭据，本版不自动迁移或覆盖。新建实验节点请使用空来宾。
+
+主口令解封管理账户专属目录中的 vault.keys。四个随机凭据分别用于库解锁、管理员登录、恢复与成员身份。掌握主口令及凭据包即有机会取得四者，不能将此设计视为多因素认证。凭据包与数据库一起泄露时，较短的口令风险较高。
+
+在安装目录使用 ./seed-cell-linux-amd64 加以下子命令。
+
+- rotate-unlock、rotate-admin、rotate-recovery、rotate-member 分别废止并随机替换当前槽。成员轮换同时关闭写授权。轮换中断时用相同命令及原主口令重试。轮换不擦除历史备份、外部副本或泄露的库密钥。
+- recovery-export 显式导出恢复码至 root 专用的 /run/seed-cell-recovery，仅允许 tmpfs、拒绝覆盖。请立即转移到独立离线保管介质并移除临时副本。切勿与备份同放或上传。恢复槽轮换后重新导出。遗失主口令和恢复材料将无法恢复。
+- 完整备份沿用 RC4 已受保护的实验域及独立外部锚。full-backup 后同时保存 cell.full、cell.full.kit 与独立可信的封包摘要。kit 由恢复码加密，包含恢复时验证原管理员、成员所需的材料。无须提供原主口令。空来宾 prepare 后按原协议置入两文件及可信外部锚，full-restore 输入原恢复码并两次输入新主口令。另存新锚并核对 full-check，重新导出新恢复码。仅做观测历史备份时同时保留 export 目录和 export.auto 标记。请勿使用真实账户或真实数据。
 
     ./seed-cell-linux-amd64 status
     ./seed-cell-linux-amd64 demo-confirm
